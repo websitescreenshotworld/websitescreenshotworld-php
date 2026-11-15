@@ -32,9 +32,11 @@ final class Refusal
         'feature_not_available' => PlanLimitException::class,
         'no_trigger_allowance' => PlanLimitException::class,
         'forbidden' => PlanLimitException::class,
+        'webhook_endpoint_limit_reached' => PlanLimitException::class,
         'capture_not_found' => NotFoundException::class,
         'web_page_not_found' => NotFoundException::class,
         'not_found' => NotFoundException::class,
+        'webhook_endpoint_not_found' => NotFoundException::class,
         'rate_limited' => RateLimitException::class,
         // Not retried: the organization's async queue is full, and a retry would only meet the same queue.
         'queue_full' => RateLimitException::class,

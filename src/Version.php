@@ -9,7 +9,7 @@ namespace WebsiteScreenshotWorld;
  */
 final class Version
 {
-    public const CURRENT = '0.1.0';
+    public const CURRENT = '0.2.0';
 
     private function __construct() {}
 }

@@ -15,6 +15,12 @@ final readonly class Capture
     public string $id;
 
     /**
+     * The page the capture was asked for; {@see $finalUrl} says where the browser ended up. Sent from API 1.3.0;
+     * empty only from an older server.
+     */
+    public string $url;
+
+    /**
      * A {@see CaptureStatus} value. An async capture is `queued` or `running` until it ends `succeeded` or
      * `failed`.
      */
@@ -86,6 +92,7 @@ final readonly class Capture
     public function __construct(array $data)
     {
         $this->id = Fields::string($data, 'id');
+        $this->url = Fields::nullableString($data, 'url') ?? '';
         $this->status = Fields::string($data, 'status');
         $this->responseType = Fields::string($data, 'response_type');
         $this->mediaCategory = Fields::nullableString($data, 'media_category');
