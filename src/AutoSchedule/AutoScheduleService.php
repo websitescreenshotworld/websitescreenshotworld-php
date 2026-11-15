@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WebsiteScreenshotWorld\AutoSchedule;
 
+use WebsiteScreenshotWorld\Account;
 use WebsiteScreenshotWorld\Exception\AuthenticationException;
 use WebsiteScreenshotWorld\Exception\WebsiteScreenshotWorldException;
 use WebsiteScreenshotWorld\Internal\HttpTransport;
@@ -37,9 +38,7 @@ final class AutoScheduleService
      */
     public function triggerNow(string $webPageId, ?RequestOptions $requestOptions = null): TriggerResult
     {
-        $apiKey = $this->apiKey ?? throw new AuthenticationException(
-            'No Auto Schedule API key. Pass autoScheduleApiKey to the Client or set WSW_AUTO_SCHEDULE_API_KEY.',
-        );
+        $apiKey = $this->apiKey();
 
         $response = $this->transport->send(
             'POST',
@@ -49,5 +48,32 @@ final class AutoScheduleService
         );
 
         return new TriggerResult(HttpTransport::decode($response));
+    }
+
+    /**
+     * Whose key this is: its name and prefix, its product and the member who created it. Costs no capture, so it
+     * is also a cheap way to check a key works.
+     *
+     * @throws WebsiteScreenshotWorldException
+     */
+    public function account(?RequestOptions $requestOptions = null): Account
+    {
+        $apiKey = $this->apiKey();
+
+        $response = $this->transport->send(
+            'GET',
+            $this->baseUrl . '/auto-schedule/v1/account',
+            $requestOptions->timeoutSeconds ?? $this->timeoutSeconds,
+            ['X-Api-Key' => $apiKey],
+        );
+
+        return new Account(HttpTransport::decode($response));
+    }
+
+    private function apiKey(): string
+    {
+        return $this->apiKey ?? throw new AuthenticationException(
+            'No Auto Schedule API key. Pass autoScheduleApiKey to the Client or set WSW_AUTO_SCHEDULE_API_KEY.',
+        );
     }
 }

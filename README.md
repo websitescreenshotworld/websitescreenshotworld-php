@@ -46,7 +46,15 @@ the API's default; `false`, `0` and `''` are sent as given. `$client->instantSna
 and limits, and `$client->instantSnap->catalog()` lists the devices and proxy countries you can use.
 
 The Instant Snap methods are `capture()`, `captureFile()`, `captureToBucket()`, `submit()`, `submitToBucket()`,
-`wait()`, `get()`, `download()`, `defaults()` and `catalog()`.
+`wait()`, `get()`, `download()`, `defaults()`, `catalog()` and `account()`.
+
+`account()` answers whose key the client holds, without the key itself and without spending a capture
+(`$client->autoSchedule->account()` does the same for the Auto Schedule key):
+
+```php
+$account = $client->instantSnap->account();
+echo $account->email, ' (', $account->keyName, ', ', $account->keyPrefix, ")\n";
+```
 
 Tokens such as formats and statuses are plain strings with constants for the known values (`Format::PNG`,
 `CaptureStatus::SUCCEEDED`, ...), so a value the API adds later still comes through.

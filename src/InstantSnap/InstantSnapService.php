@@ -6,6 +6,7 @@ namespace WebsiteScreenshotWorld\InstantSnap;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
+use WebsiteScreenshotWorld\Account;
 use WebsiteScreenshotWorld\Exception\AuthenticationException;
 use WebsiteScreenshotWorld\Exception\WebsiteScreenshotWorldException;
 use WebsiteScreenshotWorld\Internal\HttpTransport;
@@ -212,6 +213,24 @@ final class InstantSnapService
         );
 
         return new Catalog(HttpTransport::decode($response));
+    }
+
+    /**
+     * Whose key this is: its name and prefix, its product and the member who created it. Costs no capture, so it
+     * is also a cheap way to check a key works.
+     *
+     * @throws WebsiteScreenshotWorldException
+     */
+    public function account(?RequestOptions $requestOptions = null): Account
+    {
+        $response = $this->transport->send(
+            'GET',
+            $this->baseUrl . '/instant-snap/v1/account',
+            $requestOptions->timeoutSeconds ?? $this->timeoutSeconds,
+            ['X-Api-Key' => $this->apiKey()],
+        );
+
+        return new Account(HttpTransport::decode($response));
     }
 
     private function sendCapture(

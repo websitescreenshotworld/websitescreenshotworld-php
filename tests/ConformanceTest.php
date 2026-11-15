@@ -125,6 +125,8 @@ final class ConformanceTest extends TestCase
             'instant_snap.get' => $client->instantSnap->get(Json::string($call['id']), $requestOptions),
             'instant_snap.defaults' => $client->instantSnap->defaults($requestOptions),
             'instant_snap.catalog' => $client->instantSnap->catalog($requestOptions),
+            'instant_snap.account' => $client->instantSnap->account($requestOptions),
+            'auto_schedule.account' => $client->autoSchedule->account($requestOptions),
             'auto_schedule.trigger_now' => $client->autoSchedule->triggerNow(Json::string($call['web_page_id']), $requestOptions),
             default => throw new \LogicException('Unknown fixture call.'),
         };
