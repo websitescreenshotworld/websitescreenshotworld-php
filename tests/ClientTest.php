@@ -127,7 +127,7 @@ final class ClientTest extends TestCase
 
         $request = $http->requests[0];
         self::assertMatchesRegularExpression(
-            '#^websitescreenshotworld-php/0\.4\.0 \(PHP \d+\.\d+\.\d+\)$#',
+            '#^websitescreenshotworld-php/0\.5\.0 \(PHP \d+\.\d+\.\d+\)$#',
             $request->getHeaderLine('User-Agent'),
         );
         self::assertSame('application/json', $request->getHeaderLine('Accept'));

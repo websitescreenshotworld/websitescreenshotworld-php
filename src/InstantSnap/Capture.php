@@ -54,6 +54,12 @@ final readonly class Capture
     /** Where the browser ended up, when the page redirected. */
     public ?string $finalUrl;
 
+    /** The page's title, as the browser had it once the page had loaded; null when it has none. */
+    public ?string $pageTitle;
+
+    /** The page's description meta tag, or its og:description when it has no other; null when it has neither. */
+    public ?string $pageDescription;
+
     /** Lowercase hex SHA-256 of the file. */
     public ?string $mediaSha256;
 
@@ -105,6 +111,8 @@ final readonly class Capture
         $this->pageHttpStatus = Fields::nullableInt($data, 'page_http_status');
         $this->capturedAt = Fields::nullableDateTime($data, 'captured_at');
         $this->finalUrl = Fields::nullableString($data, 'final_url');
+        $this->pageTitle = Fields::nullableString($data, 'page_title');
+        $this->pageDescription = Fields::nullableString($data, 'page_description');
         $this->mediaSha256 = Fields::nullableString($data, 'media_sha256');
         $this->downloadUrl = Fields::nullableString($data, 'download_url');
         $this->expiresAt = Fields::nullableDateTime($data, 'expires_at');

@@ -4,6 +4,16 @@ All notable changes to this library are documented in this file. The format is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this library adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.0 - 2026-12-01
+
+Follows the API spec at Instant Snap API 1.6.0.
+
+### Added
+
+- `Capture::$pageTitle` and `Capture::$pageDescription`: the page's title, and its description meta tag (or its
+  `og:description` when it has no other). Both are `null` when the page has neither, and on captures taken before
+  1 December 2026.
+
 ## 0.4.0 - 2026-11-15
 
 Follows the API spec's render links (`render-link-vectors.json`).
