@@ -480,6 +480,17 @@ composer test
 composer lint
 ```
 
+## Getting help
+
+- **A bug in this library, or something it is missing:**
+  [open an issue](https://github.com/websitescreenshotworld/websitescreenshotworld-php/issues).
+- **Your account, your plan or a capture that did not come out right:** email
+  support@websitescreenshotworld.com. Please leave API keys out of issues and emails.
+- **How the API works:** the
+  [API reference](https://www.websitescreenshotworld.com/api-documentation/developer-api).
+- **Whether the service is up:** [status.websitescreenshotworld.com](https://status.websitescreenshotworld.com).
+- **A security problem:** follow [SECURITY.md](SECURITY.md), and do not open a public issue.
+
 ## License
 
 MIT. See [LICENSE](https://github.com/websitescreenshotworld/websitescreenshotworld-php/blob/main/LICENSE).
